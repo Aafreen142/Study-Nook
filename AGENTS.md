@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Decks live in localStorage via src/lib/decks.ts (useSyncExternalStore, null on server) — user wants no accounts.
+- Spaced repetition logic lives in src/lib/srs.ts with tests in src/test/srs.test.ts — keep rules testable.
+- File text extraction (pdfjs, mammoth) runs in the browser in src/lib/extract.ts via dynamic import — keeps server light and SSR safe.
+- AI calls go through src/lib/ai.server.ts (strict json_schema on Responses) — one place for error mapping.
