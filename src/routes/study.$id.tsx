@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { RotateCcw, Sparkles } from "lucide-react";
+import { Lightbulb, RotateCcw, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
@@ -28,6 +28,7 @@ function Study() {
   const [queue, setQueue] = useState<string[] | null>(null);
   const [total, setTotal] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [hint, setHint] = useState(false);
   const [stats, setStats] = useState({ got: 0, learning: 0, firstTry: new Set<string>(), missed: new Set<string>() });
   const started = useRef(false);
 
@@ -37,6 +38,7 @@ function Study() {
     setQueue(q);
     setTotal(q.length);
     setFlipped(false);
+    setHint(false);
     setStats({ got: 0, learning: 0, firstTry: new Set(), missed: new Set() });
   }, [deck]);
 
@@ -67,6 +69,7 @@ function Study() {
         return next;
       });
       setFlipped(false);
+      setHint(false);
     },
     [card, flipped, id],
   );
@@ -77,6 +80,7 @@ function Study() {
       if (e.code === "Space") { e.preventDefault(); setFlipped((f) => !f); }
       else if (e.key === "1") answer(false);
       else if (e.key === "2") answer(true);
+      else if (e.key === "h" || e.key === "H") setHint(true);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -134,7 +138,14 @@ function Study() {
             <Button size="lg" className="h-14 rounded-full bg-success text-base text-success-foreground hover:bg-success/90" onClick={() => answer(true)}>Got it <kbd className="ml-1 text-xs opacity-70">2</kbd></Button>
           </div>
         ) : (
-          <p className="mt-6 text-center text-sm text-muted-foreground">Tap the card or press <kbd className="rounded border px-1.5">space</kbd> to flip</p>
+          <div className="mt-6 flex flex-col items-center gap-3">
+            {hint && card ? (
+              <p className="rounded-full bg-muted px-4 py-2 text-sm" aria-live="polite">Hint: starts with <span className="font-serif text-lg font-semibold text-primary">{card.back.trim().charAt(0).toUpperCase()}</span></p>
+            ) : (
+              <Button variant="outline" className="rounded-full" onClick={() => setHint(true)}><Lightbulb className="h-4 w-4" /> Hint <kbd className="ml-1 text-xs text-muted-foreground">H</kbd></Button>
+            )}
+            <p className="text-center text-sm text-muted-foreground">Tap the card or press <kbd className="rounded border px-1.5">space</kbd> to flip</p>
+          </div>
         )}
         <p className="mt-4 text-center text-xs text-muted-foreground">{stats.got} got it · {stats.learning} still learning</p>
       </div>
