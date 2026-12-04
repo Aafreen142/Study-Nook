@@ -6,7 +6,9 @@ import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { AppShell, DeckMissing, Loading } from "@/components/AppShell";
 import { masteredPct, updateDeck, useDeck } from "@/lib/decks";
-import { applyAnswer, nextQueue, sessionOrder } from "@/lib/srs";
+import { applyAnswer, isMastered, nextQueue, sessionOrder } from "@/lib/srs";
+import { recordReview } from "@/lib/history";
+import { getAllDecks } from "@/lib/decks";
 
 export const Route = createFileRoute("/study/$id")({
   head: () => ({
@@ -56,6 +58,8 @@ function Study() {
     (gotIt: boolean) => {
       if (!card || !flipped) return;
       updateDeck(id, (d) => ({ ...d, cards: d.cards.map((c) => (c.id === card.id ? { ...c, progress: applyAnswer(c.progress, gotIt) } : c)) }));
+      const all = getAllDecks().flatMap((d) => d.cards);
+      recordReview(all.filter((c) => isMastered(c.progress)).length, all.length);
       setStats((s) => {
         const missed = new Set(s.missed);
         const firstTry = new Set(s.firstTry);

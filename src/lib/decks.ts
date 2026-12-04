@@ -85,3 +85,7 @@ export function masteredPct(deck: Deck): number {
   if (deck.cards.length === 0) return 0;
   return Math.round((deck.cards.filter((c) => isMastered(c.progress)).length / deck.cards.length) * 100);
 }
+
+export function getAllDecks(): Deck[] {
+  return read();
+}

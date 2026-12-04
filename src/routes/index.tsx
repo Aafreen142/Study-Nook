@@ -3,6 +3,7 @@ import { Plus, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { AppShell, Loading } from "@/components/AppShell";
+import { ProgressChart } from "@/components/ProgressChart";
 import { masteredPct, useDecks } from "@/lib/decks";
 
 export const Route = createFileRoute("/")({
@@ -47,6 +48,8 @@ function Home() {
           </Button>
         </div>
       ) : (
+        <>
+        <ProgressChart />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {decks.map((d) => {
             const pct = masteredPct(d);
@@ -68,6 +71,7 @@ function Home() {
             );
           })}
         </div>
+        </>
       )}
     </AppShell>
   );
