@@ -102,7 +102,7 @@ function NewDeck() {
   const canSubmit = name.trim() && hasMaterial && !m.isPending && !reading;
 
   return (
-    <AppShell right={<Button asChild variant="ghost"><Link to="/">Cancel</Link></Button>}>
+    <AppShell right={<Button asChild variant="ghost"><Link to="/decks">Cancel</Link></Button>}>
       <form
         className="mx-auto max-w-2xl space-y-8 pt-4"
         onSubmit={(e) => {

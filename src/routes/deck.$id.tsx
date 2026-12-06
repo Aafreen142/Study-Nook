@@ -40,7 +40,7 @@ function Review() {
   };
 
   return (
-    <AppShell right={<Button asChild variant="ghost"><Link to="/">My decks</Link></Button>}>
+    <AppShell right={<Button asChild variant="ghost"><Link to="/decks">My decks</Link></Button>}>
       <section className="space-y-5 pb-6 pt-4">
         <div>
           <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{deck.course || "No course"}</p>
@@ -89,7 +89,7 @@ function Review() {
       {deck.cards.length === 0 && <p className="py-10 text-center text-muted-foreground">No cards yet. Add one to get started.</p>}
 
       <div className="mt-12 text-center">
-        <Button variant="ghost" className="text-destructive" onClick={() => { if (confirm("Delete this deck and all its progress?")) { deleteDeck(id); navigate({ to: "/" }); } }}>
+        <Button variant="ghost" className="text-destructive" onClick={() => { if (confirm("Delete this deck and all its progress?")) { deleteDeck(id); navigate({ to: "/decks" }); } }}>
           <Trash2 className="h-4 w-4" /> Delete deck
         </Button>
       </div>

@@ -35,7 +35,7 @@ export function DeckMissing() {
   return (
     <div className="py-24 text-center">
       <h1 className="text-2xl">We couldn't find that deck</h1>
-      <Link to="/" className="mt-4 inline-block text-primary underline">Back to my decks</Link>
+      <Link to="/decks" className="mt-4 inline-block text-primary underline">Back to my decks</Link>
     </div>
   );
 }
