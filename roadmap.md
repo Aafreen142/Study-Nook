@@ -1,0 +1,2 @@
+- [x] Extract text from uploaded slide images in the browser, with per-file progress and editable results.
+- [x] Test slide extraction and verify uploads generate a saved flashcard deck.

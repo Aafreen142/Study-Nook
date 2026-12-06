@@ -21,21 +21,35 @@ async function docxText(file: File): Promise<string> {
   return r.value;
 }
 
-async function imageDataUrl(file: File, max = 1600): Promise<string> {
-  const bmp = await createImageBitmap(file);
-  const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(bmp.width * scale);
-  canvas.height = Math.round(bmp.height * scale);
-  canvas.getContext("2d")?.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL("image/jpeg", 0.82);
+async function slideText(file: File, onProgress: (percent: number) => void): Promise<string> {
+  const { createWorker, OEM } = await import("tesseract.js");
+  const worker = await createWorker("eng", OEM.LSTM_ONLY, {
+    logger: ({ status, progress }) => {
+      if (status === "recognizing text") onProgress(Math.round(progress * 100));
+    },
+    // Failed recognition rejects its promise; handle it at the upload boundary.
+    errorHandler: () => {},
+  });
+  try {
+    // Keep the original resolution so small slide text stays readable.
+    const result = await worker.recognize(file);
+    return result.data.text.trim();
+  } finally {
+    await worker.terminate();
+  }
 }
 
 export const ACCEPT = ".pdf,.docx,.txt,.md,image/png,image/jpeg,image/webp";
 
-export async function extractFile(file: File): Promise<Extracted> {
+export function materialText(materials: { name: string; text: string }[]): string {
+  return materials.filter((m) => m.text.trim()).map((m) => `SOURCE: ${m.name}\n${m.text.trim()}`).join("\n\n---\n\n");
+}
+
+export async function extractFile(file: File, onProgress: (percent: number) => void = () => {}): Promise<Extracted> {
   const name = file.name.toLowerCase();
-  if (file.type.startsWith("image/")) return { text: "", images: [await imageDataUrl(file)] };
+  if (file.type.startsWith("image/") || /\.(png|jpe?g|webp)$/.test(name)) {
+    return { text: await slideText(file, onProgress), images: [] };
+  }
   if (name.endsWith(".pdf")) return { text: await pdfText(file), images: [] };
   if (name.endsWith(".docx")) return { text: await docxText(file), images: [] };
   if (name.endsWith(".txt") || name.endsWith(".md")) return { text: await file.text(), images: [] };

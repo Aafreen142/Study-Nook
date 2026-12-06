@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { AppShell } from "@/components/AppShell";
 import { generateCards } from "@/lib/flashcards.functions";
-import { ACCEPT, extractFile } from "@/lib/extract";
+import { ACCEPT, extractFile, materialText } from "@/lib/extract";
 import { newProgress, saveDeck, uid } from "@/lib/decks";
 import { cn } from "@/lib/utils";
 
@@ -45,26 +45,34 @@ function NewDeck() {
   const [pasted, setPasted] = useState("");
   const [materials, setMaterials] = useState<Material[]>([]);
   const [reading, setReading] = useState(false);
+  const [readingStatus, setReadingStatus] = useState("");
   const [count, setCount] = useState<10 | 25 | 50>(25);
   const [style, setStyle] = useState<Style>("mix");
 
   async function onFiles(files: FileList | null) {
-    if (!files?.length) return;
+    if (!files?.length || reading || m.isPending) return;
     setReading(true);
-    for (const f of Array.from(files)) {
-      try {
-        const r = await extractFile(f);
-        if (!r.text.trim() && r.images.length === 0) toast.error(`We couldn't find any text in ${f.name}.`);
-        else setMaterials((m) => [...m, { id: uid(), name: f.name, ...r }]);
-      } catch (e) {
-        toast.error(e instanceof Error ? e.message : `Couldn't read ${f.name}.`);
+    const selected = Array.from(files);
+    try {
+      for (const [i, f] of selected.entries()) {
+        const label = `${i + 1} of ${selected.length} · ${f.name}`;
+        setReadingStatus(`Reading ${label}`);
+        try {
+          const r = await extractFile(f, (percent) => setReadingStatus(`Reading ${label} · ${percent}%`));
+          if (!r.text.trim() && r.images.length === 0) toast.error(`No readable text found in ${f.name}. Try a clearer slide image or paste its text.`);
+          else setMaterials((ms) => [...ms, { id: uid(), name: f.name, ...r }]);
+        } catch {
+          toast.error(`Couldn't read ${f.name}. Try uploading it again or paste its text.`);
+        }
       }
+    } finally {
+      setReading(false);
+      setReadingStatus("");
+      if (fileRef.current) fileRef.current.value = "";
     }
-    setReading(false);
-    if (fileRef.current) fileRef.current.value = "";
   }
 
-  const text = [pasted, ...materials.map((m) => m.text)].filter((t) => t.trim()).join("\n\n---\n\n");
+  const text = [pasted, materialText(materials)].filter((t) => t.trim()).join("\n\n---\n\n");
   const images = materials.flatMap((m) => m.images);
   const hasMaterial = text.trim().length > 0 || images.length > 0;
 
@@ -124,25 +132,34 @@ function NewDeck() {
             <Label htmlFor="notes">Paste text</Label>
             <Textarea id="notes" value={pasted} onChange={(e) => setPasted(e.target.value)} rows={7} placeholder="Paste lecture notes, readings or a study guide…" />
           </div>
-          <input ref={fileRef} type="file" multiple accept={ACCEPT} className="hidden" onChange={(e) => onFiles(e.target.files)} />
-          <button
+          <input ref={fileRef} type="file" multiple accept={ACCEPT} aria-label="Upload course materials" disabled={reading || m.isPending} className="hidden" onChange={(e) => onFiles(e.target.files)} />
+          <Button
+            variant="ghost"
             type="button"
+            disabled={reading || m.isPending}
             onClick={() => fileRef.current?.click()}
-            className="flex w-full flex-col items-center gap-1 rounded-2xl border-2 border-dashed bg-muted/50 px-4 py-6 text-center transition hover:border-primary/50"
+            className="h-auto w-full flex-col gap-1 whitespace-normal rounded-2xl border-2 border-dashed bg-muted/50 px-4 py-6 text-center transition hover:border-primary/50"
           >
             {reading ? <Loader2 className="h-6 w-6 animate-spin text-primary" /> : <Upload className="h-6 w-6 text-primary" />}
             <span className="font-medium">{reading ? "Reading your files…" : "Upload files"}</span>
             <span className="text-sm text-muted-foreground">PDF, Word (.docx), .txt or slide images</span>
-          </button>
+          </Button>
+          {reading && <p role="status" className="break-all text-sm text-muted-foreground">{readingStatus}</p>}
           {materials.length > 0 && (
             <ul className="space-y-2">
               {materials.map((mat) => (
-                <li key={mat.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-muted px-3 py-2 text-sm">
-                  {mat.images.length ? <ImageIcon className="h-4 w-4 text-primary" /> : <FileText className="h-4 w-4 text-primary" />}
+                <li key={mat.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 rounded-xl bg-muted px-3 py-2 text-sm">
+                  {/\.(png|jpe?g|webp)$/i.test(mat.name) ? <ImageIcon className="mt-2 h-4 w-4 text-primary" /> : <FileText className="mt-2 h-4 w-4 text-primary" />}
+                  <div className="min-w-0">
                   <span className="truncate">{mat.name}</span>
-                  <button type="button" aria-label={`Remove ${mat.name}`} onClick={() => setMaterials((ms) => ms.filter((x) => x.id !== mat.id))}>
+                  <details className="mt-1">
+                    <summary className="cursor-pointer text-muted-foreground">Extracted text · {mat.text.trim().length.toLocaleString()} characters</summary>
+                    <Textarea aria-label={`Extracted text from ${mat.name}`} value={mat.text} disabled={m.isPending} rows={5} className="mt-2 bg-background" onChange={(e) => setMaterials((ms) => ms.map((x) => x.id === mat.id ? { ...x, text: e.target.value } : x))} />
+                  </details>
+                  </div>
+                  <Button type="button" variant="ghost" size="icon" disabled={m.isPending} aria-label={`Remove ${mat.name}`} onClick={() => setMaterials((ms) => ms.filter((x) => x.id !== mat.id))}>
                     <X className="h-4 w-4 text-muted-foreground" />
-                  </button>
+                  </Button>
                 </li>
               ))}
             </ul>
