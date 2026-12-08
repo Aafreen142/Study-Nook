@@ -30,10 +30,11 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- The visitor introduction lives at / and the browser-saved deck collection at /decks; study flows return to /decks — separates welcoming visitors from managing existing study data without changing storage keys.
-- Decks live in localStorage via src/lib/decks.ts (useSyncExternalStore, null on server) — user wants no accounts.
+- The visitor introduction lives at / and the session-aware collection at /decks; study flows return to /decks — keeps visitor navigation separate from study data.
+- AccountProvider owns the single root auth listener and account-scoped browser caches; decks/history retain their original guest keys, and explicit one-time browser import leaves guest originals intact — prevents account switching from exposing or overwriting another collection.
+- Private account/profile reads and workspace writes use authenticated server functions and owner-only RLS; workspace revision checks plus three-way reconciliation reject concurrent same-deck edits — preserves cross-device updates without silent overwrites.
 - Spaced repetition logic lives in src/lib/srs.ts with tests in src/test/srs.test.ts — keep rules testable.
 - File text extraction (pdfjs, mammoth, Tesseract OCR for slide images) runs in the browser in src/lib/extract.ts via dynamic import; each source's extracted text is editable and included in saved deck sourceText — keeps SSR safe and quizzes grounded in the same materials.
 - AI calls go through src/lib/ai.server.ts (strict json_schema on Responses) — one place for error mapping.
 - Material diagrams are generated alongside flashcards, validated against source quotations in src/lib/diagrams.ts, and saved as an optional deck field — keeps existing decks compatible and avoids separate paid generation requests.
-- Daily study history (cards studied + mastery snapshot) lives in src/lib/history.ts under its own localStorage key, recorded on each study answer — chart on My decks reads it.
+- Daily study history is recorded by src/lib/history.ts on each answer and syncs atomically with deck progress in account workspaces; reconcile adds only unsynced review deltas — avoids double-counting across devices.

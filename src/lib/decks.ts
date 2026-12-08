@@ -16,13 +16,16 @@ export type Deck = {
 };
 
 const KEY = "studynook.decks.v1";
+let activeKey = KEY;
+let ready = true;
+let onChange: (() => void) | undefined;
 const listeners = new Set<() => void>();
 let cache: Deck[] | null = null;
 
 function read(): Deck[] {
   if (cache) return cache;
   try {
-    cache = JSON.parse(localStorage.getItem(KEY) ?? "[]") as Deck[];
+    cache = JSON.parse(localStorage.getItem(activeKey) ?? "[]") as Deck[];
   } catch {
     cache = [];
   }
@@ -32,18 +35,19 @@ function read(): Deck[] {
 function write(decks: Deck[]) {
   cache = decks;
   try {
-    localStorage.setItem(KEY, JSON.stringify(decks));
+    localStorage.setItem(activeKey, JSON.stringify(decks));
   } catch {
     // Storage full: keep in memory only, drop the raw source text to save space
-    localStorage.setItem(KEY, JSON.stringify(decks.map((d) => ({ ...d, sourceText: d.sourceText.slice(0, 20000) }))));
+    try { localStorage.setItem(activeKey, JSON.stringify(decks.map((d) => ({ ...d, sourceText: d.sourceText.slice(0, 20000) })))); } catch { /* retain in memory */ }
   }
   listeners.forEach((l) => l());
+  onChange?.();
 }
 
 function subscribe(l: () => void) {
   listeners.add(l);
   const onStorage = (e: StorageEvent) => {
-    if (e.key === KEY) {
+    if (e.key === activeKey) {
       cache = null;
       l();
     }
@@ -57,7 +61,22 @@ function subscribe(l: () => void) {
 
 /** null until the browser store is read (during server render). */
 export function useDecks(): Deck[] | null {
-  return useSyncExternalStore(subscribe, read, () => null);
+  return useSyncExternalStore(subscribe, () => ready ? read() : null, () => null);
+}
+
+export function configureDeckStore(userId: string | null, loaded: boolean, change?: () => void) {
+  activeKey = userId ? `${KEY}.account.${userId}` : KEY;
+  ready = loaded;
+  cache = null;
+  onChange = change;
+  listeners.forEach(l => l());
+}
+
+export function replaceDecks(decks: Deck[]) {
+  const change = onChange;
+  onChange = undefined;
+  write(decks);
+  onChange = change;
 }
 
 export function useDeck(id: string): Deck | null | undefined {

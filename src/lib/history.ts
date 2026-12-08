@@ -4,6 +4,8 @@ import { useSyncExternalStore } from "react";
 export type DayStat = { day: string; studied: number; mastered: number; total: number };
 
 const KEY = "studynook.history.v1";
+let activeKey = KEY;
+let onChange: (() => void) | undefined;
 const listeners = new Set<() => void>();
 let cache: DayStat[] | null = null;
 
@@ -24,14 +26,28 @@ export function masteryPct(s: DayStat): number {
 
 function read(): DayStat[] {
   if (cache) return cache;
-  try { cache = JSON.parse(localStorage.getItem(KEY) ?? "[]") as DayStat[]; } catch { cache = []; }
+  try { cache = JSON.parse(localStorage.getItem(activeKey) ?? "[]") as DayStat[]; } catch { cache = []; }
   return cache;
 }
 
 export function recordReview(mastered: number, total: number) {
   cache = addReview(read(), dayKey(), mastered, total);
-  try { localStorage.setItem(KEY, JSON.stringify(cache)); } catch { /* keep in memory */ }
+  try { localStorage.setItem(activeKey, JSON.stringify(cache)); } catch { /* keep in memory */ }
   listeners.forEach((l) => l());
+  onChange?.();
+}
+
+export const getHistory = () => read();
+export function configureHistoryStore(userId: string | null, change?: () => void) {
+  activeKey = userId ? `${KEY}.account.${userId}` : KEY;
+  cache = null;
+  onChange = change;
+  listeners.forEach(l => l());
+}
+export function replaceHistory(history: DayStat[]) {
+  cache = history;
+  try { localStorage.setItem(activeKey, JSON.stringify(history)); } catch { /* keep in memory */ }
+  listeners.forEach(l => l());
 }
 
 function subscribe(l: () => void) {

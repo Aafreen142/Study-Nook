@@ -4,3 +4,6 @@
 - [x] Verify home-page navigation and layout on desktop and mobile.
 - [x] Generate and save source-grounded diagrams alongside cards from added materials.
 - [x] Test diagram grounding and persistence; verify creation and viewing on desktop and mobile.
+- [ ] Add sign-in, email confirmation, password recovery, profile editing, and sign-out.
+- [ ] Sync account decks and study history across devices without losing browser decks or exposing another account's data.
+- [ ] Test account isolation and verify signed-in syncing, profiles, and mobile screens.
