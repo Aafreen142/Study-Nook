@@ -35,4 +35,5 @@ use the editor.
 - Spaced repetition logic lives in src/lib/srs.ts with tests in src/test/srs.test.ts — keep rules testable.
 - File text extraction (pdfjs, mammoth, Tesseract OCR for slide images) runs in the browser in src/lib/extract.ts via dynamic import; each source's extracted text is editable and included in saved deck sourceText — keeps SSR safe and quizzes grounded in the same materials.
 - AI calls go through src/lib/ai.server.ts (strict json_schema on Responses) — one place for error mapping.
+- Material diagrams are generated alongside flashcards, validated against source quotations in src/lib/diagrams.ts, and saved as an optional deck field — keeps existing decks compatible and avoids separate paid generation requests.
 - Daily study history (cards studied + mastery snapshot) lives in src/lib/history.ts under its own localStorage key, recorded on each study answer — chart on My decks reads it.

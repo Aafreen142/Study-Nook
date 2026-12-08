@@ -89,6 +89,7 @@ function NewDeck() {
         name: name.trim(),
         course: course.trim(),
         sourceText: text.slice(0, 60_000),
+        diagrams: r.diagrams,
         createdAt: Date.now(),
         sessions: 0,
         cards: r.cards.map((c) => ({ ...c, id: uid(), progress: newProgress() })),
@@ -193,7 +194,7 @@ function NewDeck() {
         </section>
 
         <Button type="submit" size="lg" className="h-14 w-full rounded-full text-base" disabled={!canSubmit}>
-          {m.isPending ? <><Loader2 className="h-5 w-5 animate-spin" /> Making your flashcards…</> : <><Sparkles className="h-5 w-5" /> Generate flashcards</>}
+          {m.isPending ? <><Loader2 className="h-5 w-5 animate-spin" /> Making cards & diagrams…</> : <><Sparkles className="h-5 w-5" /> Generate flashcards</>}
         </Button>
         {!hasMaterial && <p className="-mt-4 text-center text-sm text-muted-foreground">Add a deck name and some materials to begin.</p>}
       </form>

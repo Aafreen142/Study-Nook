@@ -2,3 +2,5 @@
 - [x] Test slide extraction and verify uploads generate a saved flashcard deck.
 - [x] Add a visitor home page with a short introduction and links to My decks and deck creation.
 - [x] Verify home-page navigation and layout on desktop and mobile.
+- [x] Generate and save source-grounded diagrams alongside cards from added materials.
+- [x] Test diagram grounding and persistence; verify creation and viewing on desktop and mobile.

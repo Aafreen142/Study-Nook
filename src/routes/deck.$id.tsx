@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { MaterialDiagrams } from "@/components/MaterialDiagrams";
 import { AppShell, DeckMissing, Loading } from "@/components/AppShell";
 import { deleteDeck, masteredPct, newProgress, uid, updateDeck, useDeck, type Card } from "@/lib/decks";
 import { isMastered } from "@/lib/srs";
@@ -57,6 +59,13 @@ function Review() {
         </div>
       </section>
 
+      <Tabs defaultValue={deck.diagrams?.length ? "diagrams" : "cards"}>
+        <TabsList className="mb-5">
+          <TabsTrigger value="cards">Cards · {deck.cards.length}</TabsTrigger>
+          {Boolean(deck.diagrams?.length) && <TabsTrigger value="diagrams">Diagrams · {deck.diagrams?.length}</TabsTrigger>}
+        </TabsList>
+        {Boolean(deck.diagrams?.length) && <TabsContent value="diagrams"><MaterialDiagrams diagrams={deck.diagrams ?? []} /></TabsContent>}
+        <TabsContent value="cards">
       <div className="mb-3 flex items-center justify-between">
         <h2 className="text-xl">Cards</h2>
         <Button variant="outline" size="sm" className="rounded-full" onClick={addCard}><Plus className="h-4 w-4" /> Add card</Button>
@@ -87,6 +96,8 @@ function Review() {
         )}
       </ul>
       {deck.cards.length === 0 && <p className="py-10 text-center text-muted-foreground">No cards yet. Add one to get started.</p>}
+        </TabsContent>
+      </Tabs>
 
       <div className="mt-12 text-center">
         <Button variant="ghost" className="text-destructive" onClick={() => { if (confirm("Delete this deck and all its progress?")) { deleteDeck(id); navigate({ to: "/decks" }); } }}>

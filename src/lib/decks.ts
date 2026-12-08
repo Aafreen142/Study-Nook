@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { isMastered, type CardProgress } from "./srs";
+import type { MaterialDiagram } from "./diagrams";
 
 export type Card = { id: string; front: string; back: string; topic: string; progress: CardProgress };
 export type Deck = {
@@ -7,6 +8,7 @@ export type Deck = {
   name: string;
   course: string;
   sourceText: string;
+  diagrams?: MaterialDiagram[];
   cards: Card[];
   createdAt: number;
   sessions: number;
