@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/AppShell";
 
@@ -22,7 +22,6 @@ function Welcome() {
     <div className="min-h-screen bg-background">
       <header className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-5 py-5">
         <Logo />
-        <Button asChild variant="ghost"><Link to="/decks"><BookOpen /> My decks</Link></Button>
       </header>
       <main>
         <section className="relative isolate flex min-h-[530px] items-center overflow-hidden sm:min-h-[620px]">
