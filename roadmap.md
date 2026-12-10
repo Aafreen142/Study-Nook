@@ -7,4 +7,4 @@
 - [ ] Add sign-in, email confirmation, password recovery, profile editing, and sign-out.
 - [ ] Sync account decks and study history across devices without losing browser decks or exposing another account's data.
 - [ ] Test account isolation and verify signed-in syncing, profiles, and mobile screens.
-- [ ] Repair missing account routes and optional-field parsing errors; verify the preview and regression tests.
+- [x] Repair missing account routes and optional-field parsing errors; verify the preview and regression tests.
