@@ -9,7 +9,11 @@ const deck = z.object({
   diagrams: z.array(diagram).optional(),
   cards: z.array(z.object({ id: z.string(), front: z.string(), back: z.string(), topic: z.string(), progress })),
   createdAt: z.number(), sessions: z.number().int().nonnegative(), lastQuizScore: z.number().optional(),
-});
+}).transform(({ diagrams, lastQuizScore, ...required }): Deck => ({
+  ...required,
+  ...(diagrams === undefined ? {} : { diagrams }),
+  ...(lastQuizScore === undefined ? {} : { lastQuizScore }),
+}));
 export const workspaceSchema = z.object({
   decks: z.array(deck),
   history: z.array(z.object({ day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), studied: z.number().int().nonnegative(), mastered: z.number().int().nonnegative(), total: z.number().int().nonnegative() })),

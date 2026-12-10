@@ -38,3 +38,5 @@ use the editor.
 - AI calls go through src/lib/ai.server.ts (strict json_schema on Responses) — one place for error mapping.
 - Material diagrams are generated alongside flashcards, validated against source quotations in src/lib/diagrams.ts, and saved as an optional deck field — keeps existing decks compatible and avoids separate paid generation requests.
 - Daily study history is recorded by src/lib/history.ts on each answer and syncs atomically with deck progress in account workspaces; reconcile adds only unsynced review deltas — avoids double-counting across devices.
+- Normalize optional deck fields at the workspace schema boundary by omitting undefined properties — keeps old decks compatible with exact optional types without weakening application models.
+- Keep /auth and /account as public session-aware pages with private operations behind authenticated server functions — account links resolve without SSR session gates.

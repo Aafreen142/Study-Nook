@@ -26,7 +26,7 @@ export const saveWorkspace = createServerFn({ method: "POST" }).middleware([requ
   });
 
 export const updateProfile = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ display_name: z.string().trim().min(1).max(100), school: z.string().trim().max(150), avatar_url: z.union([z.literal(""), z.url().startsWith("https://")]).max(2000) }))
+  .inputValidator(z.object({ display_name: z.string().trim().min(1).max(100), school: z.string().trim().max(150), avatar_url: z.union([z.literal(""), z.url().startsWith("https://").max(2000)]) }))
   .handler(async ({ data, context }) => {
     const result = await context.supabase.from("profiles").update(data).eq("id", context.userId).select("display_name,school,avatar_url").single();
     if (result.error) throw new Error("Your profile could not be saved. Please try again.");
