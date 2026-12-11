@@ -8,3 +8,4 @@
 - [ ] Sync account decks and study history across devices without losing browser decks or exposing another account's data.
 - [ ] Test account isolation and verify signed-in syncing, profiles, and mobile screens.
 - [x] Repair missing account routes and optional-field parsing errors; verify the preview and regression tests.
+- [x] Put the welcome message in the home page's middle, remove the Studynook title there and the right-hand "Start with…" text.

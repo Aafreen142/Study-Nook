@@ -30,8 +30,9 @@ function Welcome() {
           <div className="mx-auto w-full max-w-5xl px-5 py-16">
             <div className="max-w-md space-y-6">
               <p className="flex items-center gap-2 text-sm font-medium text-primary"><Sparkles className="h-4 w-4" /> Your calm study space</p>
-              <h1 className="text-5xl leading-tight sm:text-6xl">Studynook</h1>
-              <p className="text-xl leading-relaxed">Your notes. Your pace.<br />A little more confidence every day.</p>
+              <h1 className="text-3xl leading-snug sm:text-4xl">📚 Welcome to your little corner of productivity!</h1>
+              <p className="max-w-md leading-relaxed">A space designed to make studying feel a little less overwhelming and a lot more enjoyable. Whether you’re preparing for exams, organizing your notes, or simply trying to stay on track, this is your place to focus, learn, and grow at your own pace.</p>
+              <p className="max-w-md leading-relaxed text-muted-foreground">Settle in, find your focus, and make every study session count. Your journey starts here! ✨</p>
               <p className="max-w-sm leading-relaxed text-muted-foreground">Welcome to Studynook. Turn your lecture notes and slides into flashcards, practise what matters, and watch your progress grow.</p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Button asChild size="lg" className="rounded-full"><Link to="/new">Create a deck <ArrowRight /></Link></Button>
@@ -42,10 +43,7 @@ function Welcome() {
           </div>
         </section>
         <section className="mx-auto max-w-5xl px-5 py-12 sm:py-16">
-          <div className="grid gap-7 sm:grid-cols-[1fr_1.2fr] sm:gap-16">
-            <h2 className="text-3xl">Make room for<br className="hidden sm:block" /> a little progress.</h2>
-            <p className="self-center leading-relaxed text-muted-foreground">Start with what you’re learning in class. Your flashcards and quizzes use only your own materials, so you can focus on understanding them—one card at a time.</p>
-          </div>
+          <h2 className="text-3xl">Make room for<br className="hidden sm:block" /> a little progress.</h2>
         </section>
       </main>
       <footer className="mx-auto max-w-5xl border-t px-5 py-6 text-sm text-muted-foreground">Studynook · A little every day goes a long way.</footer>
