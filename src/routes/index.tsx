@@ -37,7 +37,6 @@ function Welcome() {
                 <Button asChild size="lg" className="rounded-full"><Link to="/new">Create a deck <ArrowRight /></Link></Button>
                 <Button asChild size="lg" variant="outline" className="rounded-full bg-background"><Link to="/decks">My decks</Link></Button>
               </div>
-              <p className="text-sm text-muted-foreground">No account needed. Your decks stay in this browser.</p>
             </div>
           </div>
         </section>
