@@ -11,6 +11,7 @@ import { generateQuiz, type QuizQuestion } from "@/lib/flashcards.functions";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/quiz/$id")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Quiz — Studynook" },

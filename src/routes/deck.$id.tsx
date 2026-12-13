@@ -12,6 +12,7 @@ import { deleteDeck, masteredPct, newProgress, uid, updateDeck, useDeck, type Ca
 import { isMastered } from "@/lib/srs";
 
 export const Route = createFileRoute("/deck/$id")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Review cards — Studynook" },

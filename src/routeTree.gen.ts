@@ -14,6 +14,7 @@ import { Route as AccountRouteImport } from './routes/account'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DecksRouteImport } from './routes/decks'
 import { Route as NewRouteImport } from './routes/new'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as DeckIdRouteImport } from './routes/deck.$id'
 import { Route as QuizIdRouteImport } from './routes/quiz.$id'
 import { Route as StudyIdRouteImport } from './routes/study.$id'
@@ -43,6 +44,11 @@ const NewRoute = NewRouteImport.update({
   path: '/new',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DeckIdRoute = DeckIdRouteImport.update({
   id: '/deck/$id',
   path: '/deck/$id',
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/decks': typeof DecksRoute
   '/new': typeof NewRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/deck/$id': typeof DeckIdRoute
   '/quiz/$id': typeof QuizIdRoute
   '/study/$id': typeof StudyIdRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/decks': typeof DecksRoute
   '/new': typeof NewRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/deck/$id': typeof DeckIdRoute
   '/quiz/$id': typeof QuizIdRoute
   '/study/$id': typeof StudyIdRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/decks': typeof DecksRoute
   '/new': typeof NewRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/deck/$id': typeof DeckIdRoute
   '/quiz/$id': typeof QuizIdRoute
   '/study/$id': typeof StudyIdRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/decks'
     | '/new'
+    | '/sitemap.xml'
     | '/deck/$id'
     | '/quiz/$id'
     | '/study/$id'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/decks'
     | '/new'
+    | '/sitemap.xml'
     | '/deck/$id'
     | '/quiz/$id'
     | '/study/$id'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/decks'
     | '/new'
+    | '/sitemap.xml'
     | '/deck/$id'
     | '/quiz/$id'
     | '/study/$id'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   DecksRoute: typeof DecksRoute
   NewRoute: typeof NewRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   DeckIdRoute: typeof DeckIdRoute
   QuizIdRoute: typeof QuizIdRoute
   StudyIdRoute: typeof StudyIdRoute
@@ -171,6 +184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/deck/$id': {
       id: '/deck/$id'
       path: '/deck/$id'
@@ -201,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   DecksRoute: DecksRoute,
   NewRoute: NewRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   DeckIdRoute: DeckIdRoute,
   QuizIdRoute: QuizIdRoute,
   StudyIdRoute: StudyIdRoute,

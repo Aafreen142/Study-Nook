@@ -15,6 +15,7 @@ import { newProgress, saveDeck, uid } from "@/lib/decks";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/new")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "New deck — Studynook" },

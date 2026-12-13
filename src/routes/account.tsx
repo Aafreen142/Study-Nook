@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/account")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [
     { title: "Your account — Studynook" },
     { name: "description", content: "Manage your Studynook profile and account study collection." },

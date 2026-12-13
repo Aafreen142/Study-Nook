@@ -7,6 +7,7 @@ import { ProgressChart } from "@/components/ProgressChart";
 import { masteredPct, useDecks } from "@/lib/decks";
 
 export const Route = createFileRoute("/decks")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "My decks — Studynook" },

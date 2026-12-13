@@ -40,3 +40,5 @@ use the editor.
 - Daily study history is recorded by src/lib/history.ts on each answer and syncs atomically with deck progress in account workspaces; reconcile adds only unsynced review deltas — avoids double-counting across devices.
 - Normalize optional deck fields at the workspace schema boundary by omitting undefined properties — keeps old decks compatible with exact optional types without weakening application models.
 - Keep /auth and /account as public session-aware pages with private operations behind authenticated server functions — account links resolve without SSR session gates.
+
+- Sitemap URLs derive from required route staticData.sitemap decisions; include public discovery pages only and exclude personal collections, account flows, and study records — prevents private URLs being advertised to crawlers.

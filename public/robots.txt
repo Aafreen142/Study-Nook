@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://study-sanctuary-spark.lovable.app/sitemap.xml

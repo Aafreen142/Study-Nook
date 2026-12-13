@@ -11,6 +11,7 @@ import { recordReview } from "@/lib/history";
 import { getAllDecks } from "@/lib/decks";
 
 export const Route = createFileRoute("/study/$id")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Study — Studynook" },
