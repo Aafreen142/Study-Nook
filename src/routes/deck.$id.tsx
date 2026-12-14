@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { Brain, ListChecks, Pencil, Plus, Trash2, Check } from "lucide-react";
+import { Brain, Gamepad2, ListChecks, Pencil, Plus, Trash2, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -56,6 +56,9 @@ function Review() {
           </Button>
           <Button asChild size="lg" variant="secondary" className="rounded-full">
             <Link to="/quiz/$id" params={{ id }}><ListChecks className="h-5 w-5" /> Take a quiz</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="rounded-full">
+            <Link to="/game/$id" params={{ id }}><Gamepad2 className="h-5 w-5" /> Play a game</Link>
           </Button>
         </div>
       </section>

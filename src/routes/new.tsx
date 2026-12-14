@@ -114,7 +114,7 @@ function NewDeck() {
       >
         <div>
           <h1 className="text-3xl">Create a deck</h1>
-          <p className="mt-2 text-muted-foreground">Cards are made only from what you add here.</p>
+          <p className="mt-2 text-muted-foreground">Cards are made only from what you add here. Once they’re ready, study them or play an arcade game.</p>
         </div>
 
         <section className="grid gap-4 rounded-3xl border bg-card p-5 shadow-(--shadow-soft) sm:grid-cols-2">

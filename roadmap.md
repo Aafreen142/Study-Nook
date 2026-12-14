@@ -9,3 +9,5 @@
 - [ ] Test account isolation and verify signed-in syncing, profiles, and mobile screens.
 - [x] Repair missing account routes and optional-field parsing errors; verify the preview and regression tests.
 - [x] Put the welcome message in the home page's middle, remove the Studynook title there and the right-hand "Start with…" text.
+- [x] Add an arcade game for generated decks, with spaceship controls, score, lives, and a completion summary.
+- [x] Test game rules and verify desktop and phone play.

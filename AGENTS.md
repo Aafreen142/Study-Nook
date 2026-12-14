@@ -42,3 +42,4 @@ use the editor.
 - Keep /auth and /account as public session-aware pages with private operations behind authenticated server functions — account links resolve without SSR session gates.
 
 - Sitemap URLs derive from required route staticData.sitemap decisions; include public discovery pages only and exclude personal collections, account flows, and study records — prevents private URLs being advertised to crawlers.
+- Arcade-game rules live in src/lib/arcade.ts with tests beside the existing study tests; /game/$id uses saved cards without changing mastery or making AI requests — keeps games grounded and study progress separate.
