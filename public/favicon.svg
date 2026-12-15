@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <style>
+    .sage { fill: var(--secondary, oklch(0.93 0.025 150)); }
+    .ink { stroke: var(--primary, oklch(0.48 0.07 160)); }
+    .paper { fill: var(--card, oklch(0.995 0.006 95)); }
+    .gold { fill: var(--warm, oklch(0.74 0.12 65)); }
+    .eyes { fill: var(--primary, oklch(0.48 0.07 160)); }
+  </style>
+  <rect class="sage" x="3" y="3" width="58" height="58" rx="21"/>
+  <rect class="gold" x="15" y="13" width="31" height="36" rx="7" transform="rotate(-12 15 13)"/>
+  <rect class="paper ink" x="17" y="20" width="31" height="35" rx="7" stroke-width="2.5" transform="rotate(7 17 20)"/>
+  <path class="ink" d="M25 29.5 37 31" stroke-width="2.5" stroke-linecap="round"/>
+  <circle class="eyes" cx="26" cy="38" r="1.7"/>
+  <circle class="eyes" cx="36" cy="39.2" r="1.7"/>
+  <path class="ink" d="M27 44c1.6 2.5 4.5 2.9 6.5.8" stroke-width="2" stroke-linecap="round"/>
+  <path class="gold" d="m48 6 2.2 6.2L56 15l-5.8 2.4L48 24l-2.4-6.6L40 15l5.6-2.8L48 6Z"/>
+</svg>

@@ -128,6 +128,18 @@
   }
 }
 
+.studynook-logo-icon {
+  transition: transform 180ms ease;
+  filter: drop-shadow(0 2px 2px oklch(0.3 0.03 160 / 10%));
+}
+.studynook-logo:hover .studynook-logo-icon,
+.studynook-logo:focus-visible .studynook-logo-icon { transform: rotate(-6deg) translateY(-1px); }
+@media (prefers-reduced-motion: reduce) {
+  .studynook-logo-icon { transition: none; }
+  .studynook-logo:hover .studynook-logo-icon,
+  .studynook-logo:focus-visible .studynook-logo-icon { transform: none; }
+}
+
 .flip-scene { perspective: 1400px; }
 .flip-card { transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(.2,.7,.2,1); }
 .flip-card[data-flipped="true"] { transform: rotateY(180deg); }

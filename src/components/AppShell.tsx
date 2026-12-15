@@ -3,13 +3,8 @@ import type { ReactNode } from "react";
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2 font-serif text-xl font-semibold text-foreground">
-      <span className="grid h-8 w-8 place-items-center rounded-xl bg-primary text-primary-foreground">
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-          <rect x="4" y="6" width="14" height="12" rx="2" />
-          <path d="M8 3h10a2 2 0 0 1 2 2v10" />
-        </svg>
-      </span>
+    <Link to="/" className="studynook-logo flex items-center gap-2.5 rounded-xl font-serif text-xl font-semibold text-foreground outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
+      <img src="/favicon.svg" alt="" width="44" height="44" className="studynook-logo-icon h-11 w-11 shrink-0" />
       Studynook
     </Link>
   );
