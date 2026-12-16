@@ -1,4 +1,4 @@
-# 📚 Studynook
+# 📚 Study Nook
 
 **A little every day goes a long way.**
 
